@@ -1,23 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrich Ministries — Worship Resource for the Local Church</title>
 
-<!-- Event 7: Enrich 2025 -->
-<div class="group">
-                        <div class="overflow-hidden rounded-xl shadow-lg mb-4 aspect-video bg-stone-200">
-                            <img src="enrichimage_2025.jpg" 
-                                 alt="Enrich 2025" 
-                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
-                                 onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=Enrich+2025'">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base Cosmic Theme Styling Matching Reference Palette */
+        html, body {
+            background-color: #06030E;
+            color: #F3F0FF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button, a, select, input, textarea {
+            touch-action: manipulation;
+        }
+
+        /* Subtle Architectural Grid Overlay */
+        .cosmic-grid {
+            background-image:
+                linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+
+        /* Top-Center Luminous Purple Spotlight Beam */
+        .hero-spotlight {
+            background:
+                radial-gradient(ellipse 65% 45% at 50% 0%, rgba(168, 85, 247, 0.36) 0%, rgba(124, 58, 237, 0.16) 42%, rgba(6, 3, 14, 0) 78%),
+                radial-gradient(ellipse 40% 25% at 50% 8%, rgba(236, 72, 153, 0.22) 0%, rgba(6, 3, 14, 0) 70%);
+        }
+
+        /* CTA Section Luminous Spotlight */
+        .cta-spotlight {
+            background:
+                radial-gradient(ellipse 60% 55% at 50% 0%, rgba(168, 85, 247, 0.34) 0%, rgba(124, 58, 237, 0.14) 48%, rgba(6, 3, 14, 0) 80%);
+        }
+
+        /* Glassmorphic Dark Violet Card */
+        .glass-card {
+            background: linear-gradient(180deg, rgba(24, 15, 48, 0.78) 0%, rgba(13, 8, 28, 0.92) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.18);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(217, 70, 239, 0.42);
+            box-shadow: 0 24px 60px -15px rgba(124, 58, 237, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Prompt / Explorer Box */
+        .finder-box {
+            background: linear-gradient(180deg, rgba(22, 14, 44, 0.88) 0%, rgba(12, 7, 26, 0.94) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.26);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px -12px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Signature Coral-Magenta-Violet Gradient Button */
+        .btn-signature {
+            background: linear-gradient(90deg, #FF7A45 0%, #EC4899 52%, #8B5CF6 100%);
+            box-shadow: 0 8px 28px -6px rgba(236, 72, 153, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-signature:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 32px -6px rgba(236, 72, 153, 0.7);
+        }
+
+        .btn-signature:active {
+            transform: translateY(0);
+        }
+
+        /* Luminous Circular Icon Orb */
+        .icon-orb {
+            background: linear-gradient(135deg, #FF7A45 0%, #EC4899 52%, #8B5CF6 100%);
+            box-shadow: 0 0 26px rgba(236, 72, 153, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06030E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B1B54;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5B21B6;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
+
+    <!-- ==================== STICKY GLASS NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-[#06030E]/80 backdrop-blur-xl border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <span class="w-9 h-9 rounded-full icon-orb flex items-center justify-center text-white text-sm font-bold shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-music"></i>
+                    </span>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-bold tracking-tight text-white">Enrich Ministries</span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-purple-300/70">Worship Resource</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-purple-200/80">
+                    <a href="#home" class="hover:text-white transition-colors">Home</a>
+                    <a href="#pillars" class="hover:text-white transition-colors">Academy</a>
+                    <a href="#workshops" class="hover:text-white transition-colors">Workshops</a>
+                    <a href="#resources" class="hover:text-white transition-colors">Resources</a>
+                    <a href="#classes" class="hover:text-white transition-colors">Classes</a>
+                    <a href="#team" class="hover:text-white transition-colors">Faculty</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop Actions -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <button onclick="openModal('supportModal')" class="text-sm font-medium text-purple-200 hover:text-white transition-colors px-3 py-2">
+                        Support
+                    </button>
+                    <a href="#contact" class="btn-signature text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+                        Enroll Now
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-purple-200 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-[#0C071D]/98 backdrop-blur-2xl border-b border-purple-500/20 px-4 pt-2 pb-6 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+            <a href="#home" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">Home</a>
+            <a href="#pillars" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">Academy &amp; Overview</a>
+            <a href="#resources" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">Music, Videos &amp; Sermons</a>
+            <a href="#workshops" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">30-Hour Workshops</a>
+            <a href="#classes" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">Bangalore Music Classes</a>
+            <a href="#team" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">Founder &amp; Faculty</a>
+            <a href="#contact" class="mobile-link flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium text-purple-100 hover:bg-white/5">Contact Us</a>
+            <div class="pt-3 flex items-center gap-3 px-1">
+                <button onclick="closeMobileMenu(); openModal('supportModal')" class="flex-1 min-h-[44px] py-2.5 rounded-full border border-purple-400/30 text-sm font-medium text-purple-100">Support</button>
+                <a href="#contact" class="mobile-link flex-1 min-h-[44px] flex items-center justify-center text-center btn-signature py-2.5 rounded-full text-sm font-semibold text-white">Enroll Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-24 pb-14 sm:pt-36 sm:pb-28 hero-spotlight cosmic-grid border-b border-white/[0.04]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <!-- Subtle Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-400/25 text-xs sm:text-sm font-medium text-purple-200 mb-5 sm:mb-6">
+                <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse shrink-0"></span>
+                <span>Worship Resource for the Local Church &bull; Bengaluru</span>
+            </div>
+
+            <!-- Main Hero Headline -->
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-4xl mx-auto">
+                Raising Worshippers &amp; Musicians<br class="hidden sm:inline">
+                <span class="bg-gradient-to-r from-white via-purple-200 to-fuchsia-300 bg-clip-text text-transparent">To Make His Praise Glorious</span>
+            </h1>
+
+            <!-- Mission Subtitle (Psalm 66:1) -->
+            <p class="mt-5 sm:mt-6 text-sm sm:text-lg text-purple-200/75 max-w-2xl mx-auto leading-relaxed">
+                Founded by <strong class="text-white font-semibold">Rev. Dr. Sunny Prasad</strong>, Enrich Ministries equips local churches with worship leadership workshops, music classes, chord books, and online academy courses.
+                <span class="block mt-1.5 text-xs sm:text-sm text-purple-300/60 italic">&ldquo;Make His praise glorious!&rdquo; &mdash; Psalm 66:1 &bull; Isaiah 26:8</span>
+            </p>
+
+            <!-- Interactive Resource & Class Explorer (Styled Like Reference Hero Prompt Box) -->
+            <div class="mt-8 sm:mt-10 max-w-2xl mx-auto finder-box rounded-2xl p-4 sm:p-5 text-left">
+                <label for="quickSearchInput" class="sr-only">Search Enrich Ministries resources, classes, or workshops</label>
+                <input
+                    id="quickSearchInput"
+                    type="text"
+                    placeholder="Search guitar lessons, Stringed Praise, Marathahalli, workshops..."
+                    class="w-full bg-transparent text-white placeholder-purple-300/45 text-base focus:outline-none pb-3.5 border-b border-white/[0.07]"
+                >
+                <div class="pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <!-- Category Selector -->
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <div class="relative flex-1 sm:flex-none">
+                            <select id="quickCategory" aria-label="Select Category" class="w-full appearance-none bg-white/[0.05] hover:bg-white/[0.08] border border-purple-400/20 text-purple-100 text-base sm:text-sm font-medium rounded-xl pl-3.5 pr-9 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 focus:outline-none focus:border-fuchsia-400/60 cursor-pointer">
+                                <option value="all" class="bg-[#120A26]">All Ministry Areas</option>
+                                <option value="classes" class="bg-[#120A26]">Music Classes</option>
+                                <option value="workshops" class="bg-[#120A26]">30-Hr Workshops</option>
+                                <option value="resources" class="bg-[#120A26]">Books &amp; Chord Charts</option>
+                                <option value="media" class="bg-[#120A26]">Videos &amp; Sermons</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-purple-300 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>
-                        <h4 class="font-bold text-lg text-stone-800 text-center">Enrich 2025</h4>
-    <div class="overflow-hidden rounded-xl shadow-lg mb-4 aspect-video bg-stone-200">
-        ![Enrich 2025](./enrichimage_2025.jpg)
+                        <button onclick="openModal('academyModal')" title="Enrich Worship Academy Info" aria-label="Enrich Worship Academy Info" class="w-11 h-11 sm:w-9 sm:h-9 shrink-0 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-purple-200 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-graduation-cap text-sm sm:text-xs"></i>
+                        </button>
+                        <button onclick="scrollToSection('classes')" title="Bangalore Locations" aria-label="Bangalore Locations" class="w-11 h-11 sm:w-9 sm:h-9 shrink-0 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-purple-200 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-location-dot text-sm sm:text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Signature Gradient Action Button -->
+                    <button id="quickExploreBtn" class="btn-signature w-full sm:w-auto min-h-[44px] sm:min-h-0 text-white text-sm font-semibold px-6 py-2.5 rounded-full inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Explore Ministry</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Quick Search Results Drawer -->
+                <div id="quickSearchResults" class="hidden mt-4 pt-3 border-t border-white/10 space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3-PILLAR SECTION (HOW WE EQUIP) ==================== -->
+    <section id="pillars" class="py-14 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">How We Equip the Local Church</h2>
+                <p class="mt-3 text-sm sm:text-base text-purple-200/70">
+                    Over 25 years of worship ministry experience distilled into practical tools, classes, and workshops.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Pillar 1 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full icon-orb flex items-center justify-center text-white text-lg mb-5">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Worship &amp; Music Resources</h3>
+                    <p class="mt-2.5 text-sm text-purple-200/70 leading-relaxed mb-5">
+                        Songbooks like <em>Stringed Praise Vol. 1</em>, instrument handbooks, visual chord posters, and instructional audio/video CDs for church teams.
+                    </p>
+                    <a href="#resources" class="mt-auto py-2 px-3 text-xs font-semibold text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1.5">
+                        Browse Resources <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full icon-orb flex items-center justify-center text-white text-lg mb-5">
+                        <i class="fa-solid fa-guitar"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Bengaluru Music Classes</h3>
+                    <p class="mt-2.5 text-sm text-purple-200/70 leading-relaxed mb-5">
+                        Weekly in-person coaching in Vocals, Piano/Keyboard, Drums, and Guitar at Marathahalli and Kalyan Nagar centers.
+                    </p>
+                    <a href="#classes" class="mt-auto py-2 px-3 text-xs font-semibold text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1.5">
+                        View Timings &amp; Centers <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full icon-orb flex items-center justify-center text-white text-lg mb-5">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Workshops &amp; Online Academy</h3>
+                    <p class="mt-2.5 text-sm text-purple-200/70 leading-relaxed mb-5">
+                        30-hour Worship Leadership and Worship Music workshops for churches and Bible colleges, plus online chord-melody training.
+                    </p>
+                    <a href="#workshops" class="mt-auto py-2 px-3 text-xs font-semibold text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1.5">
+                        Explore Curricula <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEY FEATURES: LESSONS & 30-HR WORKSHOPS ==================== -->
+    <section id="workshops" class="py-14 sm:py-24 border-t border-white/[0.04]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Key Training &amp; Workshop Programs</h2>
+                <p class="mt-3 text-sm sm:text-base text-purple-200/70">
+                    The chord-melody approach demystifies music theory and equips worship teams across varied languages, styles, and genres.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Left Card: 4 Music Disciplines Grid (Matches Reference 2x2 Tile Card with Central Orb) -->
+                <div class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-2">Enrich Music Classes</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Four Core Worship Disciplines</h3>
+                        <p class="mt-2 text-sm text-purple-200/70">
+                            Hands-on weekly instruction in Bangalore plus online courses through <strong class="text-purple-100">Enrich Worship Music Academy</strong>.
+                        </p>
+                    </div>
+
+                    <!-- 2x2 Discipline Sub-Grid with Central Glowing Orb -->
+                    <div class="relative grid grid-cols-2 gap-3 sm:gap-4 my-6 sm:my-8">
+                        <!-- Vocal Lessons -->
+                        <div class="rounded-2xl bg-[#0C071C]/90 border border-purple-500/20 p-4 sm:p-5 text-center hover:border-fuchsia-400/50 transition-colors">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-fuchsia-300 mb-3">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white">Vocals</h4>
+                            <p class="text-[11px] sm:text-xs text-purple-200/65 mt-1">Breath control, pitch &amp; harmony</p>
+                        </div>
+
+                        <!-- Piano Lessons -->
+                        <div class="rounded-2xl bg-[#0C071C]/90 border border-purple-500/20 p-4 sm:p-5 text-center hover:border-fuchsia-400/50 transition-colors">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-orange-300 mb-3">
+                                <i class="fa-solid fa-keyboard"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white">Piano / Keys</h4>
+                            <p class="text-[11px] sm:text-xs text-purple-200/65 mt-1">Chord voicings &amp; worship pads</p>
+                        </div>
+
+                        <!-- Drum Lessons -->
+                        <div class="rounded-2xl bg-[#0C071C]/90 border border-purple-500/20 p-4 sm:p-5 text-center hover:border-fuchsia-400/50 transition-colors">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-pink-300 mb-3">
+                                <i class="fa-solid fa-drum"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white">Drums</h4>
+                            <p class="text-[11px] sm:text-xs text-purple-200/65 mt-1">Grooves, dynamics &amp; timing</p>
+                        </div>
+
+                        <!-- Guitar Lessons -->
+                        <div class="rounded-2xl bg-[#0C071C]/90 border border-purple-500/20 p-4 sm:p-5 text-center hover:border-fuchsia-400/50 transition-colors">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-violet-300 mb-3">
+                                <i class="fa-solid fa-guitar"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white">Guitar</h4>
+                            <p class="text-[11px] sm:text-xs text-purple-200/65 mt-1">Chord-melody &amp; strumming</p>
+                        </div>
+
+                        <!-- Central Floating Luminous Orb (Visual Homage to Reference Card) -->
+                        <div class="hidden sm:flex pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full icon-orb items-center justify-center text-white text-sm border-2 border-[#0D081C]">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/[0.07]">
+                        <span class="text-xs text-purple-200/70"><i class="fa-solid fa-check text-fuchsia-400 mr-1.5"></i>Classical, Western &amp; Indian Styles</span>
+                        <button onclick="openModal('academyModal')" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 text-xs font-semibold text-white bg-white/10 hover:bg-white/15 px-4 py-2.5 sm:py-2 rounded-full transition-colors">
+                            Online Academy Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Card: Interactive 30-Hour Workshop Curriculum Viewer (Matches Reference Code Preview Card) -->
+                <div class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-1">Tools to Equip Spiritually &amp; Musically</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">30-Hour Workshop Curricula</h3>
+                        </div>
+                        <!-- Course Toggle Switch -->
+                        <div class="flex w-full sm:w-auto p-1 rounded-full bg-[#090514] border border-purple-500/25">
+                            <button id="tabLeadership" onclick="switchWorkshopTab('leadership')" class="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold text-white btn-signature">
+                                Leadership
+                            </button>
+                            <button id="tabMusic" onclick="switchWorkshopTab('music')" class="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold text-purple-300 hover:text-white transition-colors">
+                                Worship Music
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Curriculum Panel 1: Worship Leadership -->
+                    <div id="panelLeadership" class="flex-1 rounded-2xl bg-[#0A0618] border border-purple-500/20 p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Worship Leadership Course</h4>
+                                <p class="text-xs text-purple-300/70">10-Module Biblical &amp; Practical Outline &bull; 30 Hours</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-fuchsia-500/15 text-fuchsia-300 text-[11px] font-semibold">30 Hrs</span>
+                        </div>
+                        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs text-purple-100/85">
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">01.</span> Foundations of Biblical Worship</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">02.</span> Heart &amp; Character of a Worshipper</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">03.</span> Praise vs. Worship in Scripture</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">04.</span> Role of the Worship Leader</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">05.</span> Song Selection &amp; Service Flow</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">06.</span> Leading Congregational Singing</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">07.</span> Building Healthy Worship Teams</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">08.</span> Effective Rehearsal Dynamics</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">09.</span> Pastor &amp; Worship Team Partnership</li>
+                            <li class="flex items-start gap-2"><span class="text-fuchsia-400 font-semibold">10.</span> Practical Live Ministry Evaluation</li>
+                        </ol>
+                    </div>
+
+                    <!-- Curriculum Panel 2: Worship Music -->
+                    <div id="panelMusic" class="hidden flex-1 rounded-2xl bg-[#0A0618] border border-purple-500/20 p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Worship Music Course</h4>
+                                <p class="text-xs text-purple-300/70">Chord-Melody &amp; Practical Theory &bull; 30 Hours</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-orange-500/15 text-orange-300 text-[11px] font-semibold">30 Hrs</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-purple-100/85">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-fuchsia-400 mt-0.5"></i><span><strong class="text-white">Scales &amp; Keys:</strong> Major, minor, and transposing songs smoothly for congregational vocal ranges.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-fuchsia-400 mt-0.5"></i><span><strong class="text-white">Chord Construction:</strong> Triads, inversions, seventh &amp; suspended chords on guitar and keyboard.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-fuchsia-400 mt-0.5"></i><span><strong class="text-white">Roman Numeral Progressions:</strong> Nashville Number System (I&ndash;IV&ndash;V&ndash;vi) to play songs by ear.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-fuchsia-400 mt-0.5"></i><span><strong class="text-white">Time Signatures &amp; Rhythm:</strong> Mastering 4/4, 3/4, 6/8, and Indian rhythmic worship grooves.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-fuchsia-400 mt-0.5"></i><span><strong class="text-white">Band Arrangement:</strong> Locking drums, bass, keys, guitar, and vocals in live worship.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span class="text-xs text-purple-300/70 text-center sm:text-left">Available for Churches &amp; Bible Colleges</span>
+                        <a href="#contact" onclick="prefillSubject('Book a Worship Workshop')" class="btn-signature w-full sm:w-auto min-h-[44px] sm:min-h-0 flex items-center justify-center text-white text-xs font-semibold px-5 py-2.5 rounded-full">
+                            Request Workshop
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RESOURCES, VIDEOS & SERMONS (2-COL COMPACT GRID) ==================== -->
+    <section id="resources" class="py-14 sm:py-24 border-t border-white/[0.04]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Resources, Media &amp; Sermons</h2>
+                <p class="mt-3 text-sm sm:text-base text-purple-200/70">
+                    Tap any catalog item below to view complete resource highlights, song collections, teachings, and sermons.
+                </p>
+            </div>
+
+            <!-- 2-Column Compact Integration-Style Cards (Matches Top-Right of Reference) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Item 1: Stringed Praise Vol 1 -->
+                <button onclick="openResourceDetail('stringedPraise')" class="glass-card rounded-2xl p-4 sm:p-5 text-left flex items-start sm:items-center gap-3.5 sm:gap-4 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.08] border border-purple-400/25 flex items-center justify-center text-orange-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-book-bible"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="text-sm sm:text-base font-semibold text-white">Stringed Praise &mdash; Vol. 1</h3>
+                            <span class="text-[11px] text-fuchsia-300 font-medium shrink-0">Songbook</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-purple-200/65 mt-1 leading-relaxed">
+                            Over 100 popular songs from contemporary and classic Christian artists complete with chord charts for every song.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Item 2: Handbooks, Posters & CDs -->
+                <button onclick="openResourceDetail('handbooks')" class="glass-card rounded-2xl p-4 sm:p-5 text-left flex items-start sm:items-center gap-3.5 sm:gap-4 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.08] border border-purple-400/25 flex items-center justify-center text-fuchsia-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="text-sm sm:text-base font-semibold text-white">Books, Posters &amp; Audio/Video CDs</h3>
+                            <span class="text-[11px] text-fuchsia-300 font-medium shrink-0">Print &amp; Media</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-purple-200/65 mt-1 leading-relaxed">
+                            Instrument handbooks, visual chord posters, and instructional audio/video lessons for guitar, keyboard, and drums.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Item 3: Enrich Worship Music Academy -->
+                <button onclick="openModal('academyModal')" class="glass-card rounded-2xl p-4 sm:p-5 text-left flex items-start sm:items-center gap-3.5 sm:gap-4 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.08] border border-purple-400/25 flex items-center justify-center text-violet-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-laptop-file"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="text-sm sm:text-base font-semibold text-white">Enrich Worship Track &amp; Academy</h3>
+                            <span class="text-[11px] text-fuchsia-300 font-medium shrink-0">E-Learning</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-purple-200/65 mt-1 leading-relaxed">
+                            Online courses using our chord-melody system, accessible on desktop and mobile web apps anytime.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Item 4: Sermons -->
+                <button onclick="openResourceDetail('sermons')" class="glass-card rounded-2xl p-4 sm:p-5 text-left flex items-start sm:items-center gap-3.5 sm:gap-4 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.08] border border-purple-400/25 flex items-center justify-center text-pink-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-church"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="text-sm sm:text-base font-semibold text-white">Sermons &amp; Notes</h3>
+                            <span class="text-[11px] text-fuchsia-300 font-medium shrink-0">Preaching</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-purple-200/65 mt-1 leading-relaxed">
+                            Messages by Rev. Dr. Sunny Prasad at Garden City AG Church: &ldquo;Step up the Security Check!&rdquo; &amp; &ldquo;Message 3:16&rdquo;.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Item 5: Upraise Conference Live & Teachings -->
+                <button onclick="openResourceDetail('upraise')" class="glass-card rounded-2xl p-4 sm:p-5 text-left flex items-start sm:items-center gap-3.5 sm:gap-4 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.08] border border-purple-400/25 flex items-center justify-center text-amber-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="text-sm sm:text-base font-semibold text-white">Upraise Conference &amp; Live Worship</h3>
+                            <span class="text-[11px] text-fuchsia-300 font-medium shrink-0">Video Series</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-purple-200/65 mt-1 leading-relaxed">
+                            Worship Classes 1 &amp; 2, Live Worship Sessions 1&ndash;5, and firebrands Music sessions (&ldquo;Breakthrough&rdquo; &amp; &ldquo;Revival&rdquo;).
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Item 6: Acoustic Guitar CD Samples -->
+                <button onclick="openResourceDetail('guitarSamples')" class="glass-card rounded-2xl p-4 sm:p-5 text-left flex items-start sm:items-center gap-3.5 sm:gap-4 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.08] border border-purple-400/25 flex items-center justify-center text-sky-300 text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="text-sm sm:text-base font-semibold text-white">Acoustic Guitar Video CD Samples</h3>
+                            <span class="text-[11px] text-fuchsia-300 font-medium shrink-0">Covers &amp; Lessons</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-purple-200/65 mt-1 leading-relaxed">
+                            Featured guitar covers by Sunny Prasad including &ldquo;Who is like the Lord&rdquo; and &ldquo;Look what the Lord has done&rdquo;.
+                        </p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOUNDER & FACULTY BENTO (MATCHES 'WHAT USERS ARE SAYING' GRID) ==================== -->
+    <section id="team" class="py-14 sm:py-24 border-t border-white/[0.04]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Leadership &amp; Music Faculty</h2>
+                <p class="mt-3 text-sm sm:text-base text-purple-200/70">
+                    Dedicated ministers and seasoned music educators committed to raising skilled worshippers in Bengaluru and beyond.
+                </p>
+            </div>
+
+            <!-- Asymmetric 3-Column Bento Grid: Founder First on Mobile, Centered on Desktop -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+                <!-- Left Column: Two Stacked Faculty Cards -->
+                <div class="flex flex-col gap-5 sm:gap-6">
+                    <!-- Saravanan -->
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-fuchsia-400 text-xs mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+                                &ldquo;Passionate about training church musicians at our Marathahalli center, helping students build solid foundations in rhythm, chord progressions, and worship team discipline.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-700 flex items-center justify-center text-white font-bold text-sm shrink-0">S</div>
+                                <div class="min-w-0">
+                                    <h4 class="text-sm font-semibold text-white truncate">Saravanan</h4>
+                                    <p class="text-xs text-purple-300/70 truncate">Faculty &bull; Marathahalli</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="tel:+919916508490" class="min-h-[38px] inline-flex items-center text-xs text-white bg-purple-500/25 hover:bg-purple-500/40 px-3 py-1.5 rounded-lg" title="Call Saravanan">
+                                    <i class="fa-solid fa-phone mr-1.5"></i>Call
+                                </a>
+                                <button onclick="copyText('+91 9916508490', 'Saravanan phone copied!')" class="min-h-[38px] text-xs text-purple-200/80 hover:text-fuchsia-300 bg-white/[0.05] px-2.5 py-1.5 rounded-lg" title="Copy Phone">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yesu Patham -->
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-fuchsia-400 text-xs mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+                                &ldquo;Leading weekly worship music classes at our Kalyan Nagar center, mentoring aspiring keyboardists, guitarists, and singers for active local church ministry.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-pink-600 flex items-center justify-center text-white font-bold text-sm shrink-0">YP</div>
+                                <div class="min-w-0">
+                                    <h4 class="text-sm font-semibold text-white truncate">Yesu Patham</h4>
+                                    <p class="text-xs text-purple-300/70 truncate">Faculty &bull; Kalyan Nagar</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="tel:+918892246474" class="min-h-[38px] inline-flex items-center text-xs text-white bg-purple-500/25 hover:bg-purple-500/40 px-3 py-1.5 rounded-lg" title="Call Yesu Patham">
+                                    <i class="fa-solid fa-phone mr-1.5"></i>Call
+                                </a>
+                                <button onclick="copyText('+91 8892246474', 'Yesu Patham phone copied!')" class="min-h-[38px] text-xs text-purple-200/80 hover:text-fuchsia-300 bg-white/[0.05] px-2.5 py-1.5 rounded-lg" title="Copy Phone">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Column: Featured Founder Spotlight Card (First on Mobile, Center on Desktop) -->
+                <div class="order-first lg:order-none glass-card rounded-3xl overflow-hidden flex flex-col border-purple-400/30 relative">
+                    <div class="relative h-52 sm:h-56 bg-gradient-to-br from-[#2B1459] via-[#1B0D3B] to-[#0B0618] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                        <div class="absolute inset-0 cosmic-grid opacity-50"></div>
+                        <div class="relative z-10 w-20 h-20 rounded-full icon-orb flex items-center justify-center text-white text-2xl font-extrabold shadow-xl mb-3 border-2 border-white/20">
+                            SP
+                        </div>
+                        <span class="relative z-10 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-fuchsia-200 uppercase tracking-wider">
+                            Founder &amp; Director
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white text-center">Rev. Dr. Sunny Prasad</h3>
+                            <p class="text-xs text-fuchsia-300 text-center mt-1">Worship Pastor, Author &amp; Educator</p>
+                            <p class="mt-4 text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+                                Serving in worship ministry for over 25 years, Rev. Dr. Sunny Prasad holds a Doctor of Ministry (D.Min.) in Worship and has authored multiple worship songbooks and instrumental guides. He has taught at Bible colleges and equipped church teams across India and abroad.
+                            </p>
+                        </div>
+                        <div class="mt-6">
+                            <button onclick="openResourceDetail('sermons')" class="w-full min-h-[44px] btn-signature text-white text-xs sm:text-sm font-semibold py-2.5 rounded-full inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i>
+                                Watch Sermons &amp; Teachings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Victor + Ministry Mission Card -->
+                <div class="flex flex-col gap-5 sm:gap-6">
+                    <!-- Victor -->
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-fuchsia-400 text-xs mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+                                &ldquo;Equipping students at Marathahalli with practical guitar, keyboard, and ensemble skills so they can confidently serve their local congregations every Sunday.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-white font-bold text-sm shrink-0">V</div>
+                                <div class="min-w-0">
+                                    <h4 class="text-sm font-semibold text-white truncate">Victor</h4>
+                                    <p class="text-xs text-purple-300/70 truncate">Faculty &bull; Marathahalli</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="tel:+919916963808" class="min-h-[38px] inline-flex items-center text-xs text-white bg-purple-500/25 hover:bg-purple-500/40 px-3 py-1.5 rounded-lg" title="Call Victor">
+                                    <i class="fa-solid fa-phone mr-1.5"></i>Call
+                                </a>
+                                <button onclick="copyText('+91 9916963808', 'Victor phone copied!')" class="min-h-[38px] text-xs text-purple-200/80 hover:text-fuchsia-300 bg-white/[0.05] px-2.5 py-1.5 rounded-lg" title="Copy Phone">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission Statement Card -->
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between bg-gradient-to-br from-purple-900/30 to-[#0E091E]">
+                        <div>
+                            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-orange-300 mb-2">Our Calling</span>
+                            <h4 class="text-base font-bold text-white">Raising Worshippers in Spirit &amp; Skill</h4>
+                            <p class="mt-2.5 text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+                                &ldquo;Yes, Lord, walking in the way of your laws, we wait for you; your name and renown are the desire of our hearts.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-purple-300/80">
+                            <span>Isaiah 26:8 &bull; Psalm 66:1</span>
+                            <button onclick="openModal('supportModal')" class="text-fuchsia-300 hover:text-white font-semibold py-1">Partner &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BANGALORE MUSIC CLASS CENTERS & TIMINGS ==================== -->
+    <section id="classes" class="py-14 sm:py-24 border-t border-white/[0.04]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">Bengaluru Class Locations &amp; Timings</h2>
+                <p class="mt-3 text-sm sm:text-base text-purple-200/70">
+                    Join our weekly in-person worship music classes across Bengaluru. Tap a phone number to call or an email to copy it.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Center 1: Marathahalli -->
+                <div class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/30 text-xs font-semibold text-fuchsia-300">
+                                <i class="fa-regular fa-clock mr-1.5"></i>Saturdays &bull; 4:45 PM &ndash; 6:15 PM
+                            </span>
+                            <span class="text-xs text-purple-300/70 font-medium">Bengaluru - 37</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Marathahalli Center</h3>
+                        <p class="mt-2 text-sm text-purple-200/75 leading-relaxed">
+                            <i class="fa-solid fa-location-dot text-fuchsia-400 mr-2"></i>
+                            23, Aswathnagar, Marathahalli, Bengaluru - 560037
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Vocals</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Keyboard / Piano</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Guitar</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Drums</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/[0.07] space-y-3 text-xs sm:text-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <a href="tel:+919916508490" class="text-purple-200 hover:text-white py-0.5"><strong class="text-white">Saravanan:</strong> +91 9916508490</a>
+                            <button onclick="copyText('coolsaru@gmail.com', 'Saravanan email copied!')" class="text-left sm:text-right text-fuchsia-300 hover:text-fuchsia-200 underline decoration-dotted break-all py-0.5">coolsaru@gmail.com</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <a href="tel:+919916963808" class="text-purple-200 hover:text-white py-0.5"><strong class="text-white">Victor:</strong> +91 9916963808</a>
+                            <button onclick="copyText('victorgnanaraj25@gmail.com', 'Victor email copied!')" class="text-left sm:text-right text-fuchsia-300 hover:text-fuchsia-200 underline decoration-dotted break-all py-0.5">victorgnanaraj25@gmail.com</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center 2: Kalyan Nagar -->
+                <div class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/30 text-xs font-semibold text-fuchsia-300">
+                                <i class="fa-regular fa-clock mr-1.5"></i>Thursdays &bull; 5:00 PM &ndash; 7:00 PM
+                            </span>
+                            <span class="text-xs text-purple-300/70 font-medium">Bengaluru - 43</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Kalyan Nagar Center</h3>
+                        <p class="mt-2 text-sm text-purple-200/75 leading-relaxed">
+                            <i class="fa-solid fa-location-dot text-fuchsia-400 mr-2"></i>
+                            Kalyan Nagar, HRBR Layout, Bengaluru - 560043
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Vocals</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Keyboard / Piano</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Guitar</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs text-purple-100">Worship Ensemble</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/[0.07] space-y-3 text-xs sm:text-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <a href="tel:+918892246474" class="text-purple-200 hover:text-white py-0.5"><strong class="text-white">Yesu Patham:</strong> +91 8892246474</a>
+                            <button onclick="copyText('yesupatham@gmail.com', 'Yesu Patham email copied!')" class="text-left sm:text-right text-fuchsia-300 hover:text-fuchsia-200 underline decoration-dotted break-all py-0.5">yesupatham@gmail.com</button>
+                        </div>
+                        <p class="text-xs text-purple-300/65">All skill levels welcome &mdash; beginners to active church worship team members.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPOTLIGHT CTA BANNER + GET IN TOUCH FORM ==================== -->
+    <section id="contact" class="py-14 sm:py-24 relative cta-spotlight cosmic-grid border-t border-purple-500/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Spotlight CTA Header (Matches 'Ready to Supercharge Your Coding?') -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    Ready to Enrich Your<br>Church&rsquo;s Worship Ministry?
+                </h2>
+                <p class="mt-3 sm:mt-4 text-sm sm:text-base text-purple-200/75">
+                    Reach out to enroll in music classes, order worship books and chord charts, or invite Rev. Dr. Sunny Prasad for a Worship Team Workshop.
+                </p>
+                <div class="mt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-purple-200">
+                    <button onclick="copyText('sunnyprasad1@gmail.com', 'Email copied: sunnyprasad1@gmail.com')" class="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-full bg-white/[0.06] border border-purple-400/25 hover:border-fuchsia-400/60 transition-colors break-all">
+                        <i class="fa-regular fa-envelope text-fuchsia-400 mr-2"></i>sunnyprasad1@gmail.com
+                    </button>
+                    <span class="w-full sm:w-auto px-4 py-2.5 rounded-2xl sm:rounded-full bg-white/[0.06] border border-purple-400/25 text-center leading-snug">
+                        <i class="fa-solid fa-location-dot text-fuchsia-400 mr-2"></i>23, Aswathnagar, Marathahalli, Bengaluru - 560037
+                    </span>
+                </div>
+            </div>
+
+            <!-- Complete 'Get in Touch' Form (16px text on mobile prevents iOS Safari auto-zoom) -->
+            <form id="contactForm" class="glass-card rounded-3xl p-5 sm:p-10 max-w-3xl mx-auto space-y-4 sm:space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                        <label for="fName" class="block text-xs font-medium text-purple-200 mb-1.5">Full Name *</label>
+                        <input id="fName" name="name" type="text" required autocomplete="name" placeholder="Your full name" class="w-full rounded-xl bg-[#090514] border border-purple-500/25 px-4 py-3 text-base sm:text-sm text-white placeholder-purple-300/40 focus:outline-none focus:border-fuchsia-400">
+                    </div>
+                    <div>
+                        <label for="fPhone" class="block text-xs font-medium text-purple-200 mb-1.5">Phone Number *</label>
+                        <input id="fPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" class="w-full rounded-xl bg-[#090514] border border-purple-500/25 px-4 py-3 text-base sm:text-sm text-white placeholder-purple-300/40 focus:outline-none focus:border-fuchsia-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                        <label for="fEmail" class="block text-xs font-medium text-purple-200 mb-1.5">Email Address *</label>
+                        <input id="fEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl bg-[#090514] border border-purple-500/25 px-4 py-3 text-base sm:text-sm text-white placeholder-purple-300/40 focus:outline-none focus:border-fuchsia-400">
+                    </div>
+                    <div>
+                        <label for="fSubject" class="block text-xs font-medium text-purple-200 mb-1.5">Subject *</label>
+                        <input id="fSubject" name="subject" type="text" required placeholder="Music Classes / Workshop / Resources" class="w-full rounded-xl bg-[#090514] border border-purple-500/25 px-4 py-3 text-base sm:text-sm text-white placeholder-purple-300/40 focus:outline-none focus:border-fuchsia-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="fAddress" class="block text-xs font-medium text-purple-200 mb-1.5">Address / Church Name</label>
+                    <input id="fAddress" name="address" type="text" placeholder="Your city, church, or mailing address" class="w-full rounded-xl bg-[#090514] border border-purple-500/25 px-4 py-3 text-base sm:text-sm text-white placeholder-purple-300/40 focus:outline-none focus:border-fuchsia-400">
+                </div>
+
+                <div>
+                    <label for="fMessage" class="block text-xs font-medium text-purple-200 mb-1.5">Message *</label>
+                    <textarea id="fMessage" name="message" rows="4" required placeholder="Tell us how Enrich Ministries can serve you or your church worship team..." class="w-full rounded-xl bg-[#090514] border border-purple-500/25 px-4 py-3 text-base sm:text-sm text-white placeholder-purple-300/40 focus:outline-none focus:border-fuchsia-400 resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 pt-2">
+                    <button type="reset" class="w-full sm:w-auto min-h-[46px] sm:min-h-0 px-6 py-2.5 rounded-full border border-purple-400/25 text-sm font-medium text-purple-200 hover:bg-white/[0.06] transition-colors">
+                        Reset
+                    </button>
+                    <button type="submit" class="w-full sm:w-auto min-h-[46px] sm:min-h-0 btn-signature text-white text-sm font-semibold px-8 py-2.5 rounded-full inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER (EXTRA BOTTOM PADDING FOR MOBILE NAV BAR) ==================== -->
+    <footer class="bg-[#05020C] border-t border-white/[0.06] pt-14 pb-24 lg:pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.06]">
+                <!-- Brand + Subscribe Pill (Matches Reference Bottom-Left) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="#home" class="inline-flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full icon-orb flex items-center justify-center text-white text-xs font-bold">
+                            <i class="fa-solid fa-music"></i>
+                        </span>
+                        <span class="text-lg font-bold text-white">Enrich Ministries</span>
+                    </a>
+                    <p class="text-xs sm:text-sm text-purple-200/65 max-w-sm leading-relaxed">
+                        Worship resource for the local church. Raising a generation of worshippers and musicians who will make His praise glorious.
+                    </p>
+                    <!-- Newsletter Subscribe Form -->
+                    <form id="subscribeForm" class="pt-2 max-w-sm">
+                        <p class="text-xs font-medium text-purple-200 mb-2">Sign up for notifications!!</p>
+                        <div class="flex items-center p-1 rounded-full bg-[#110A24] border border-purple-500/25 focus-within:border-fuchsia-400">
+                            <i class="fa-regular fa-envelope text-purple-300/60 text-xs ml-3.5 mr-2 shrink-0"></i>
+                            <input id="subEmail" type="email" required placeholder="Email address" class="flex-1 bg-transparent text-base sm:text-sm text-white placeholder-purple-300/45 focus:outline-none min-w-0 py-2">
+                            <button type="submit" class="btn-signature min-h-[38px] text-white text-xs font-semibold px-4 py-2 rounded-full shrink-0">
+                                Subscribe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Column 1: Pages -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Pages</h4>
+                    <ul class="space-y-1.5 text-sm text-purple-200/65">
+                        <li><a href="#home" class="inline-block py-1 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#pillars" class="inline-block py-1 hover:text-white transition-colors">Academy</a></li>
+                        <li><a href="#resources" class="inline-block py-1 hover:text-white transition-colors">Music &amp; Videos</a></li>
+                        <li><a href="#workshops" class="inline-block py-1 hover:text-white transition-colors">Workshops</a></li>
+                        <li><a href="#classes" class="inline-block py-1 hover:text-white transition-colors">Classes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Utilities -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Policies &amp; Utilities</h4>
+                    <ul class="space-y-1.5 text-sm text-purple-200/65">
+                        <li><button onclick="openPolicyModal('terms')" class="inline-block py-1 hover:text-white transition-colors">Terms of Use</button></li>
+                        <li><button onclick="openPolicyModal('privacy')" class="inline-block py-1 hover:text-white transition-colors">Privacy Policy</button></li>
+                        <li><button onclick="openPolicyModal('refund')" class="inline-block py-1 hover:text-white transition-colors">Return &amp; Refund Policy</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Support -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Support</h4>
+                    <ul class="space-y-1.5 text-sm text-purple-200/65">
+                        <li><button onclick="openPolicyModal('faq')" class="inline-block py-1 hover:text-white transition-colors">FAQs</button></li>
+                        <li><a href="#team" class="inline-block py-1 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="inline-block py-1 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><button onclick="openModal('supportModal')" class="inline-block py-1 hover:text-white transition-colors">Support Ministry</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Social Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-300/55 text-center sm:text-left">
+                <p>&copy; 2025&ndash;2026 Enrich Ministries. All Rights Reserved. &bull; Bengaluru, India</p>
+                <div class="flex items-center gap-3">
+                    <a href="https://www.enrichministries.in/" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white/[0.05] hover:bg-fuchsia-500/30 border border-white/10 flex items-center justify-center text-purple-200 hover:text-white transition-colors">
+                        <i class="fa-brands fa-facebook-f text-xs"></i>
+                    </a>
+                    <a href="https://www.enrichministries.in/" target="_blank" rel="noopener" aria-label="Twitter" class="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white/[0.05] hover:bg-fuchsia-500/30 border border-white/10 flex items-center justify-center text-purple-200 hover:text-white transition-colors">
+                        <i class="fa-brands fa-x-twitter text-xs"></i>
+                    </a>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" class="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white/[0.05] hover:bg-fuchsia-500/30 border border-white/10 flex items-center justify-center text-purple-200 hover:text-white transition-colors">
+                        <i class="fa-brands fa-youtube text-xs"></i>
+                    </a>
+                    <a href="#home" aria-label="Back to top" class="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white/[0.05] hover:bg-fuchsia-500/30 border border-white/10 flex items-center justify-center text-purple-200 hover:text-white transition-colors">
+                        <i class="fa-solid fa-arrow-up text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MOBILE THUMB-FRIENDLY BOTTOM NAV BAR ==================== -->
+    <nav aria-label="Mobile Quick Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#080414]/95 backdrop-blur-xl border-t border-purple-500/20 px-2 py-1.5">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <a href="#workshops" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-purple-200/80 hover:text-white hover:bg-white/5 transition-colors">
+                <i class="fa-solid fa-chalkboard-user text-sm mb-0.5 text-fuchsia-300"></i>
+                <span class="text-[10px] font-medium">Workshops</span>
+            </a>
+            <a href="#resources" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-purple-200/80 hover:text-white hover:bg-white/5 transition-colors">
+                <i class="fa-solid fa-book-open text-sm mb-0.5 text-fuchsia-300"></i>
+                <span class="text-[10px] font-medium">Resources</span>
+            </a>
+            <a href="#classes" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-purple-200/80 hover:text-white hover:bg-white/5 transition-colors">
+                <i class="fa-solid fa-guitar text-sm mb-0.5 text-fuchsia-300"></i>
+                <span class="text-[10px] font-medium">Classes</span>
+            </a>
+            <a href="#contact" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-white bg-gradient-to-r from-[#FF7A45]/25 via-[#EC4899]/25 to-[#8B5CF6]/25 border border-fuchsia-400/30">
+                <i class="fa-solid fa-paper-plane text-sm mb-0.5 text-fuchsia-300"></i>
+                <span class="text-[10px] font-semibold">Enroll</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== REUSABLE DETAIL MODAL ==================== -->
+    <div id="dynamicModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-xl w-full p-5 sm:p-8 relative max-h-[86dvh] overflow-y-auto border-purple-400/35">
+            <button onclick="closeDynamicModal()" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/15 text-purple-200 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="dynamicModalBadge" class="inline-block text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-2"></div>
+            <h3 id="dynamicModalTitle" class="text-xl sm:text-2xl font-bold text-white pr-10"></h3>
+            <div id="dynamicModalBody" class="mt-4 space-y-3 text-sm text-purple-100/85 leading-relaxed"></div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3">
+                <button onclick="closeDynamicModal()" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-5 py-2.5 sm:py-2 rounded-full border border-purple-400/25 text-xs font-medium text-purple-200 hover:bg-white/5">Close</button>
+                <a href="#contact" onclick="closeDynamicModal()" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 flex items-center justify-center btn-signature text-white text-xs font-semibold px-5 py-2.5 sm:py-2 rounded-full">Inquire / Order</a>
+            </div>
+        </div>
     </div>
-    <h4 class="font-bold text-lg text-stone-800 text-center">Enrich 2025</h4>
-</div>
 
-</div>
+    <!-- ==================== ACADEMY MODAL ==================== -->
+    <div id="academyModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-xl w-full p-5 sm:p-8 relative max-h-[86dvh] overflow-y-auto border-purple-400/35">
+            <button onclick="closeModal('academyModal')" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/15 text-purple-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-2">E-Learning Platform</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white pr-10">Enrich Worship Music Academy</h3>
+            <div class="mt-4 space-y-3 text-sm text-purple-100/85 leading-relaxed">
+                <p>
+                    The <strong class="text-white">Enrich Worship Music Academy</strong> brings over two decades of classroom and worship-team training online, allowing students anywhere in the world to learn at their own pace.
+                </p>
+                <ul class="space-y-2 text-xs sm:text-sm">
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-fuchsia-400 mt-1"></i><span>Structured <strong>Chord-Melody Approach</strong> for Guitar, Keyboard, Vocals, and Drums.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-fuchsia-400 mt-1"></i><span>Video lessons, downloadable chord charts, and practice tracks.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-fuchsia-400 mt-1"></i><span>Designed specifically for local church worship teams and beginners.</span></li>
+                </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3">
+                <button onclick="closeModal('academyModal')" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-5 py-2.5 sm:py-2 rounded-full border border-purple-400/25 text-xs font-medium text-purple-200">Close</button>
+                <a href="https://academy.sunnyprasad.com/" target="_blank" rel="noopener" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 flex items-center justify-center btn-signature text-white text-xs font-semibold px-5 py-2.5 sm:py-2 rounded-full">
+                    Visit Academy <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                </a>
+            </div>
+        </div>
+    </div>
 
-</div>
-@@ -823,3 +822,4 @@ <h3 class="text-white font-semibold uppercase tracking-wider mb-4">Contact</h3>
+    <!-- ==================== SUPPORT MINISTRY MODAL ==================== -->
+    <div id="supportModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-8 relative max-h-[86dvh] overflow-y-auto border-purple-400/35">
+            <button onclick="closeModal('supportModal')" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/15 text-purple-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-fuchsia-300 mb-2">Partner With Us</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white pr-10">Support Enrich Ministries</h3>
+            <div class="mt-4 space-y-3 text-sm text-purple-100/85 leading-relaxed">
+                <p>
+                    Enrich Ministries exists to serve local churches by publishing affordable worship resources, subsidizing music training for church musicians, and conducting worship workshops across India.
+                </p>
+                <div class="rounded-2xl bg-[#090514] border border-purple-500/25 p-4 text-xs sm:text-sm space-y-1.5">
+                    <p><strong class="text-white">Email:</strong> sunnyprasad1@gmail.com</p>
+                    <p><strong class="text-white">Ministry Office:</strong> 23, Aswathnagar, Marathahalli, Bengaluru - 560037</p>
+                </div>
+                <p class="text-xs text-purple-300/75">
+                    To request partnership details or sponsor worship workshops for rural churches, please connect with us via the contact form.
+                </p>
+            </div>
+            <div class="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3">
+                <button onclick="closeModal('supportModal')" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-5 py-2.5 sm:py-2 rounded-full border border-purple-400/25 text-xs font-medium text-purple-200">Close</button>
+                <a href="#contact" onclick="closeModal('supportModal'); prefillSubject('Support & Partnership Inquiry')" class="w-full sm:w-auto min-h-[42px] sm:min-h-0 flex items-center justify-center btn-signature text-white text-xs font-semibold px-5 py-2.5 sm:py-2 rounded-full">Connect With Us</a>
+            </div>
+        </div>
+    </div>
 
+    <!-- ==================== TOAST NOTIFICATION (ABOVE MOBILE BOTTOM BAR) ==================== -->
+    <div id="toast" class="fixed bottom-20 lg:bottom-6 inset-x-4 sm:inset-x-auto sm:right-6 z-50 hidden items-center gap-3 px-4 sm:px-5 py-3.5 rounded-2xl bg-[#160E2E] border border-fuchsia-400/40 shadow-2xl text-sm text-white">
+        <span class="w-6 h-6 rounded-full icon-orb flex items-center justify-center text-[11px] shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <span id="toastMessage" class="leading-snug">Done!</span>
+    </div>
 
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // --- 1. Mobile Navigation Drawer ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
 
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // --- 2. Toast Notification System (Safe Replacement for alert()) ---
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // --- 3. Clipboard Copy Helper (iFrame-safe via execCommand) ---
+        function copyText(text, successMsg) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.focus();
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(successMsg || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+        }
+
+        // --- 4. Smooth Scroll & Form Subject Prefill ---
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function prefillSubject(subjectText) {
+            const subjectInput = document.getElementById('fSubject');
+            if (subjectInput) {
+                subjectInput.value = subjectText;
+                setTimeout(() => subjectInput.focus(), 400);
+            }
+        }
+
+        // --- 5. Workshop 30-Hour Curriculum Tabs ---
+        function switchWorkshopTab(tab) {
+            const tabLead = document.getElementById('tabLeadership');
+            const tabMusic = document.getElementById('tabMusic');
+            const panelLead = document.getElementById('panelLeadership');
+            const panelMusic = document.getElementById('panelMusic');
+
+            if (tab === 'leadership') {
+                panelLead.classList.remove('hidden');
+                panelMusic.classList.add('hidden');
+                tabLead.className = 'flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold text-white btn-signature';
+                tabMusic.className = 'flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold text-purple-300 hover:text-white transition-colors';
+            } else {
+                panelMusic.classList.remove('hidden');
+                panelLead.classList.add('hidden');
+                tabMusic.className = 'flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold text-white btn-signature';
+                tabLead.className = 'flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold text-purple-300 hover:text-white transition-colors';
+            }
+        }
+
+        // --- 6. Hero Quick Search / Explorer ---
+        const directoryItems = [
+            { title: 'Marathahalli Music Classes (Saturdays 4:45-6:15 PM)', category: 'classes', target: '#classes', keywords: 'marathahalli classes guitar piano drums vocals saravanan victor bangalore' },
+            { title: 'Kalyan Nagar Music Classes (Thursdays 5:00-7:00 PM)', category: 'classes', target: '#classes', keywords: 'kalyan nagar hrbr classes yesu patham keyboard guitar vocals bangalore' },
+            { title: '30-Hour Worship Leadership Workshop', category: 'workshops', target: '#workshops', keywords: 'workshop leadership 30 hour bible college church team training' },
+            { title: '30-Hour Worship Music Course (Chord-Melody)', category: 'workshops', target: '#workshops', keywords: 'music theory scales chords roman numerals time signatures workshop' },
+            { title: 'Stringed Praise — Vol. 1 (100+ Songs with Chords)', category: 'resources', modal: 'stringedPraise', keywords: 'stringed praise songbook chords book resources' },
+            { title: 'Books, Chord Posters & Instructional CDs', category: 'resources', modal: 'handbooks', keywords: 'posters handbooks cds guitar keyboard drums resources' },
+            { title: 'Enrich Worship Music Academy (Online)', category: 'classes', modalId: 'academyModal', keywords: 'academy online courses e-learning chord melody' },
+            { title: 'Sermons by Rev. Dr. Sunny Prasad', category: 'media', modal: 'sermons', keywords: 'sermons security check message 3:16 garden city ag preaching' },
+            { title: 'Upraise Conference & firebrands Music Videos', category: 'media', modal: 'upraise', keywords: 'upraise conference live worship breakthrough revival firebrands video' },
+            { title: 'Acoustic Guitar Video CD Samples', category: 'media', modal: 'guitarSamples', keywords: 'acoustic guitar video cd who is like the lord look what the lord has done' }
+        ];
+
+        function runQuickSearch() {
+            const query = document.getElementById('quickSearchInput').value.trim().toLowerCase();
+            const cat = document.getElementById('quickCategory').value;
+            const resultsBox = document.getElementById('quickSearchResults');
+
+            const matches = directoryItems.filter(item => {
+                const catMatch = (cat === 'all' || item.category === cat);
+                const textMatch = !query || item.title.toLowerCase().includes(query) || item.keywords.includes(query);
+                return catMatch && textMatch;
+            });
+
+            resultsBox.innerHTML = '';
+            if (matches.length === 0) {
+                resultsBox.innerHTML = '<p class="text-xs text-purple-300/70 py-2">No exact match found. Try searching for "guitar", "Marathahalli", "workshop", or "sermons".</p>';
+            } else {
+                matches.slice(0, 5).forEach(m => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-purple-500/20 border border-white/[0.06] flex items-center justify-between gap-2 text-xs sm:text-sm text-purple-100 transition-colors';
+                    btn.innerHTML = `<span>${m.title}</span><i class="fa-solid fa-arrow-right text-[10px] text-fuchsia-400 shrink-0"></i>`;
+                    btn.addEventListener('click', () => {
+                        resultsBox.classList.add('hidden');
+                        if (m.modal) openResourceDetail(m.modal);
+                        else if (m.modalId) openModal(m.modalId);
+                        else if (m.target) scrollToSection(m.target.replace('#', ''));
+                    });
+                    resultsBox.appendChild(btn);
+                });
+            }
+            resultsBox.classList.remove('hidden');
+        }
+
+        document.getElementById('quickExploreBtn').addEventListener('click', runQuickSearch);
+        document.getElementById('quickSearchInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                runQuickSearch();
+            }
+        });
+
+        // --- 7. Dynamic Modals Content (Resources, Media & Policies) ---
+        const modalContentMap = {
+            stringedPraise: {
+                badge: 'Featured Songbook',
+                title: 'Stringed Praise — Volume 1',
+                body: `
+                    <p>A comprehensive worship songbook compiled by <strong>Rev. Dr. Sunny Prasad</strong> featuring over 100 beloved contemporary and classic Christian praise &amp; worship songs.</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-purple-200/85">
+                        <li>Accurate, easy-to-follow guitar &amp; keyboard chord charts above lyrics.</li>
+                        <li>Keys selected thoughtfully for congregational singing.</li>
+                        <li>Ideal for youth groups, cell groups, and Sunday worship teams.</li>
+                    </ul>
+                `
+            },
+            handbooks: {
+                badge: 'Print & Instructional Media',
+                title: 'Handbooks, Chord Posters & Audio/Video CDs',
+                body: `
+                    <p>Practical self-study and classroom tools crafted to help musicians progress steadily from foundational chords to fluent worship accompaniment.</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-purple-200/85">
+                        <li><strong>Instrument Handbooks:</strong> Step-by-step guides for Guitar, Keyboard, and Drums.</li>
+                        <li><strong>Visual Chord Posters:</strong> Wall-ready reference charts for church rehearsal rooms.</li>
+                        <li><strong>Audio &amp; Video CDs:</strong> Guided practice tracks and close-up demonstrations.</li>
+                    </ul>
+                `
+            },
+            sermons: {
+                badge: 'Preaching & Teaching',
+                title: 'Sermons by Rev. Dr. Sunny Prasad',
+                body: `
+                    <p>Biblical expositions and worship-focused messages preached at <strong>Garden City AG Church</strong> and partner congregations:</p>
+                    <div class="space-y-2.5 pt-1">
+                        <div class="rounded-xl bg-[#090514] border border-purple-500/20 p-3.5">
+                            <h4 class="font-semibold text-white text-sm">&ldquo;Step up the Security Check!&rdquo;</h4>
+                            <p class="text-xs text-purple-200/75 mt-1">Guarding our spiritual walk, discernment, and devotion in everyday life.</p>
+                        </div>
+                        <div class="rounded-xl bg-[#090514] border border-purple-500/20 p-3.5">
+                            <h4 class="font-semibold text-white text-sm">&ldquo;Message 3:16&rdquo;</h4>
+                            <p class="text-xs text-purple-200/75 mt-1">A powerful reflection on the heart of the Gospel and God&rsquo;s redemptive love.</p>
+                        </div>
+                    </div>
+                `
+            },
+            upraise: {
+                badge: 'Conference & Live Worship',
+                title: 'Upraise Conference & firebrands Music',
+                body: `
+                    <p>Highlights from live worship gatherings and teaching sessions equipping a new generation of worshippers:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-purple-200/85">
+                        <li><strong>Upraise Worship Classes 1 &amp; 2:</strong> Core principles of team unity and Spirit-led worship.</li>
+                        <li><strong>Live Worship Sessions 1&ndash;5:</strong> Full congregational worship sets.</li>
+                        <li><strong>firebrands Music:</strong> Original &amp; live sessions including <em>&ldquo;Breakthrough&rdquo;</em> and <em>&ldquo;Revival&rdquo;</em>.</li>
+                    </ul>
+                `
+            },
+            guitarSamples: {
+                badge: 'Acoustic Guitar Video CD',
+                title: 'Acoustic Guitar Covers & Lesson Samples',
+                body: `
+                    <p>Watch and learn dynamic strumming patterns, chord-melody fills, and worship transitions demonstrated by <strong>Sunny Prasad</strong>:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-purple-200/85">
+                        <li><em>&ldquo;Who is like the Lord&rdquo;</em> — Acoustic worship arrangement.</li>
+                        <li><em>&ldquo;Look what the Lord has done&rdquo;</em> — Upbeat rhythmic guitar groove.</li>
+                        <li>Available as part of the Enrich Acoustic Guitar instructional series.</li>
+                    </ul>
+                `
+            },
+            terms: {
+                badge: 'Legal & Guidelines',
+                title: 'Terms of Use',
+                body: `<p>All songbooks, chord charts, workshop outlines, and instructional media published by Enrich Ministries are intended for personal study and local church worship ministry. Unauthorized commercial redistribution or reproduction is prohibited without written permission.</p>`
+            },
+            privacy: {
+                badge: 'Data Protection',
+                title: 'Privacy Policy',
+                body: `<p>Enrich Ministries respects your privacy. Contact details submitted through our inquiry or newsletter forms (such as your name, email, phone number, and church details) are used solely to respond to your request or share ministry updates, and are never sold to third parties.</p>`
+            },
+            refund: {
+                badge: 'Orders & Courses',
+                title: 'Return & Refund Policy',
+                body: `<p>Physical books, posters, and CDs damaged during transit may be replaced within 7 days of delivery by contacting <strong>sunnyprasad1@gmail.com</strong>. Digital downloads and completed workshop sessions are non-refundable once accessed.</p>`
+            },
+            faq: {
+                badge: 'Help & Support',
+                title: 'Frequently Asked Questions',
+                body: `
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div>
+                            <p class="font-semibold text-white">Do I need prior musical experience to join classes?</p>
+                            <p class="text-purple-200/75 mt-0.5">No! Both our Marathahalli and Kalyan Nagar centers welcome complete beginners as well as active church musicians.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Can our church invite Enrich Ministries for a workshop?</p>
+                            <p class="text-purple-200/75 mt-0.5">Yes. Use the Contact form to request a weekend seminar or full 30-hour Worship Leadership / Worship Music course.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">How can I order Stringed Praise Vol. 1 or chord posters?</p>
+                            <p class="text-purple-200/75 mt-0.5">Send us a message via the Get in Touch form or email sunnyprasad1@gmail.com with your mailing address.</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function openResourceDetail(key) {
+            const data = modalContentMap[key];
+            if (!data) return;
+            document.getElementById('dynamicModalBadge').textContent = data.badge;
+            document.getElementById('dynamicModalTitle').textContent = data.title;
+            document.getElementById('dynamicModalBody').innerHTML = data.body;
+            const modal = document.getElementById('dynamicModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openPolicyModal(key) {
+            openResourceDetail(key);
+        }
+
+        function closeDynamicModal() {
+            const modal = document.getElementById('dynamicModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modals when clicking outside the card
+        ['dynamicModal', 'academyModal', 'supportModal'].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('click', (e) => {
+                if (e.target === el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['dynamicModal', 'academyModal', 'supportModal'].forEach(closeModal);
+            }
+        });
+
+        // --- 8. Contact & Newsletter Form Submissions ---
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fName').value.trim();
+            showToast(`Thank you, ${name || 'friend'}! Your message has been received.`);
+            e.target.reset();
+        });
+
+        document.getElementById('subscribeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Subscribed! You will receive Enrich Ministries updates.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
